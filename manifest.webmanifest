@@ -1,0 +1,17 @@
+{
+  "name": "Fairway Golf GPS",
+  "short_name": "Fairway",
+  "description": "A local-first golf companion for New Hampshire courses.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#153a2b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

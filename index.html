@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153a2b">
+    <meta name="description" content="A local-first golf course companion with on-device GPS.">
+    <title>Fairway — Golf GPS</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Fairway home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>fairway<span class="brand-dot">.</span></span>
+      </a>
+      <span class="privacy-note"><span class="privacy-dot"></span> GPS stays on your device</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">YOUR ROUND, YOUR WAY</p>
+        <h1>Find your place<br>on the <span>course.</span></h1>
+        <p class="intro-copy">A simple golf companion for your New Hampshire rounds. Your course details are stored right here, and your location never leaves your device.</p>
+      </section>
+
+      <section class="course-section" aria-labelledby="course-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">COURSE</p>
+            <h2 id="course-heading">Where are you playing?</h2>
+          </div>
+          <span class="offline-label"><span aria-hidden="true">●</span> LOCAL DATA</span>
+        </div>
+        <label class="sr-only" for="course-select">Choose a golf course</label>
+        <select id="course-select" class="course-select"></select>
+        <div class="course-details" id="course-details" aria-live="polite"></div>
+        <label class="sr-only" for="hole-select">Current hole number</label>
+        <input id="hole-select" class="hole-input" type="number" min="1" max="18" step="1" value="1" inputmode="numeric" required aria-describedby="hole-help">
+        <p class="hole-help" id="hole-help">Enter a hole number from 1 to 18.</p>
+      </section>
+
+      <section class="gps-card" aria-labelledby="gps-heading">
+        <div class="gps-card-head">
+          <div>
+            <p class="eyebrow">ON-DEVICE GPS</p>
+            <h2 id="gps-heading">Your location</h2>
+          </div>
+          <span id="gps-state" class="gps-state" role="status">Not started</span>
+        </div>
+        <div class="distance-readout" aria-live="polite">
+          <p class="distance-label">DISTANCE TO GREEN CENTER</p>
+          <p class="distance-value" id="distance-value">— yd</p>
+          <p class="distance-meta" id="distance-meta">Hole 1 · Start GPS to measure to the green center.</p>
+        </div>
+        <div class="gps-readout">
+          <div class="gps-symbol" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="presentation">
+              <circle cx="32" cy="32" r="20"></circle>
+              <circle cx="32" cy="32" r="9"></circle>
+              <path d="M32 3v10M32 51v10M3 32h10M51 32h10"></path>
+              <circle class="gps-center" cx="32" cy="32" r="3"></circle>
+            </svg>
+          </div>
+          <div class="gps-values">
+            <p class="gps-location-message" id="gps-location-message">Waiting for GPS</p>
+            <p class="gps-meta" id="gps-meta">Start GPS to measure distance to the selected green.</p>
+          </div>
+        </div>
+        <p class="gps-error" id="gps-error" role="alert" hidden></p>
+        <div class="gps-actions">
+          <button class="button button-primary" id="gps-toggle" type="button">Start GPS</button>
+        </div>
+        <p class="gps-footnote">GPS requires location permission and a secure connection (HTTPS or localhost). No location is uploaded or saved.</p>
+      </section>
+
+      <section class="scorecard-section" aria-labelledby="scorecard-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ROUND SCORECARD</p>
+            <h2 id="scorecard-heading">Keep score</h2>
+          </div>
+          <span class="offline-label"><span aria-hidden="true">●</span> SAVED ON DEVICE</span>
+        </div>
+        <div class="scorecard-controls">
+          <label for="player-count">Players</label>
+          <select id="player-count" class="course-select">
+            <option value="1">1 player</option>
+            <option value="2">2 players</option>
+            <option value="3">3 players</option>
+            <option value="4">4 players</option>
+          </select>
+        </div>
+        <div class="player-names" id="player-names"></div>
+        <p class="scorecard-instructions">Enter each player’s strokes by hole. Totals update as you go.</p>
+        <p class="scorecard-error" id="scorecard-error" role="alert" hidden></p>
+        <div class="score-table-wrap" tabindex="0" aria-label="Scorecard table; scroll horizontally to see all players">
+          <table class="score-table" aria-label="Strokes by hole and player">
+            <thead id="score-table-head"></thead>
+            <tbody id="score-rows"></tbody>
+            <tfoot>
+              <tr id="score-totals-row"></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="scorecard-footnote">Your scores and player names are stored in this browser only.</p>
+      </section>
+
+      <section class="data-note" aria-label="Course data availability">
+        <span class="data-note-icon" aria-hidden="true">i</span>
+        <p><strong>Green centers are estimates, not daily pin locations.</strong> Distances are straight-line measurements to the mapped center of the selected green and can differ from on-course distance. Green outlines are derived from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors (ODbL)</a>. GPS accuracy and course data affect the result.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>FAIRWAY GPS</span>
+      <span>Course targets stored on this device.</span>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
