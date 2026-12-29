@@ -1,4 +1,4 @@
-const CACHE_NAME = "fairway-shell-v6";
+const CACHE_NAME = "fairway-shell-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,7 +8,9 @@ const APP_SHELL = [
   "./distance.js",
   "./scorecard.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
